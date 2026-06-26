@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .register-box { background-color: #4a6fa5; padding: 30px; width: 300px; border-radius: 10px; color: white; text-align: center; }
+        .user-box { margin-bottom: 20px; text-align: left; }
+        .user-box input { width: 100%; padding: 8px 0; background: transparent; border: none; border-bottom: 1px solid white; color: white; outline: none; }
+        .bawah { margin-top: 20px; font-size: 13px; }
+        .bawah a { color: #ffeb3b; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <h2>Buat Akun Baru</h2>
+        <form onsubmit="event.preventDefault(); alert('Pendaftaran Berhasil! Silahkan Login.'); window.location.href='login.html';">
+            <div class="user-box">
+                <input type="text" required>
+                <label>Nama Lengkap</label>
+            </div>
+            <div class="user-box">
+                <input type="text" required>
+                <label>Username Baru</label>
+            </div>
+            <div class="user-box">
+                <input type="password" required>
+                <label>Password</label>
+            </div>
+            <button type="submit" style="padding: 5px 20px; cursor: pointer;">Daftar</button>
+        </form>
+
+        <div class="bawah">
+            <span>Sudah punya akun? <a href="login.html">Login di sini</a></span>
+        </div>
+    </div>
+
+</body>
+</html>

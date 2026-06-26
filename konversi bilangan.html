@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konversi Bilangan - ST Bhinneka</title>
+    <style>
+        /* Gaya tampilan halaman utama agar rapi dan bersih */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #ffffff;
+        }
+
+        h2 {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #7a7a7a;
+            width: 250px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]::placeholder {
+            color: #999;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #f0f0f0;
+            border: 1px solid #7a7a7a;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        button:hover {
+            background-color: #e5e5e5;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Konversi Bilangan</h2>
+    
+    <div class="form-container">
+        <input type="text" id="bilanganDesimal" placeholder="Masukkan Bilangan Desimal">
+        <button onclick="prosesKonversi()">Konversi</button>
+    </div>
+
+    <script>
+        function prosesKonversi() {
+            // 1. Ambil nilai mentah dari input teks
+            let inputUser = document.getElementById("bilanganDesimal").value.trim();
+
+            // 2. Validasi: Jika input kosong ATAU bukan merupakan angka murni (NaN)
+            if (inputUser === "" || isNaN(inputUser)) {
+                alert("Masukkan Angka yang benar!");
+                return; // Menghentikan fungsi agar tidak lanjut ke konversi
+            }
+
+            // 3. Jika valid, ubah string input menjadi format angka integer
+            let desimal = parseInt(inputUser, 10);
+
+            // 4. Proses konversi ke Biner, Oktal, dan Heksadesimal
+            let biner = desimal.toString(2);
+            let oktal = desimal.toString(8);
+            let heksadesimal = desimal.toString(16).toUpperCase();
+
+            // 5. Tampilkan hasil di dalam popup alert sesuai format gambar target
+            alert(
+                "Biner : " + biner + "\n" +
+                "Oktal : " + oktal + "\n" +
+                "Heksadesimal: " + heksadesimal
+            );
+        }
+    </script>
+
+</body>
+</html>
